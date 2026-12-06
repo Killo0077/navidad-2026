@@ -1,0 +1,43 @@
+ACTUALIZACIÓN: VOZ DE PAPÁ NOEL Y BOTÓN PARA REPETIR
+
+Este ZIP puede aplicarse sobre el proyecto original completo o sobre la versión
+con intro. Incluye los archivos necesarios para ambos casos.
+
+1. Detén el servidor local con Ctrl+C. Conserva la carpeta del proyecto original.
+2. Extrae este ZIP dentro de esa carpeta del proyecto y permite reemplazar archivos.
+   public, src, scripts y privado deben mezclarse con las carpetas existentes.
+3. En el terminal de esa carpeta ejecuta:
+
+   npm run build
+   npm test
+   npm run dev
+
+4. Abre http://localhost:3000 y recarga con Ctrl+F5.
+
+La voz procede del MP3 de ElevenLabs que has proporcionado. Está dividida en
+13 frases para mantener los subtítulos y las menciones de Emma y Liam alineados.
+Se reproduce como audio normal y no depende de las voces instaladas en Windows,
+Chrome, Firefox o el móvil. Si el navegador requiere otro toque para activar el
+sonido, la presentación mostrará «Escuchar a Papá Noel».
+
+«Saltar», Esc y «Sellar el mapa» detienen la narración.
+Al final del mapa aparece «Volver a ver a Papá Noel». No pide otra vez la clave.
+La música baja mientras habla y recupera su volumen al terminar.
+
+No se reemplazan privado/contenido.js, las fotos, la contraseña ni los ajustes
+de la música. Las grabaciones y su guion se guardan en privado/ y se incluyen
+cifrados al generar docs/. No se publican como archivos de audio accesibles.
+
+Para editar regalos y fotos: privado/contenido.js.
+Para conservar esta narración, mantén los textos de privado/guion-santa.json
+iguales a los del audio. Si cambias lo que dice Papá Noel necesitarás grabaciones
+que coincidan; el generador comprueba que cada frase tenga su audio.
+
+La web pública sigue igual hasta publicar los cambios. Una vez probado:
+
+   git add public src scripts docs README.md LEEME_VOZ.txt
+   git commit -m "Add Santa narration and replay button"
+   git push
+
+Los archivos de privado/ permanecen excluidos de Git. Conserva una copia local
+de ellos para poder regenerar el proyecto en el futuro.

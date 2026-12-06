@@ -10,6 +10,7 @@
   const submit = $("unlock");
   const frame = $("map-frame");
   let unlocking = false;
+  let unlockedHtml = "";
   const fromBase64 = value => Uint8Array.from(atob(value), character => character.charCodeAt(0));
   $("show-password").addEventListener("click", () => {
     const show = input.type === "password";
@@ -20,6 +21,7 @@
   $("password-form").addEventListener("submit", async event => {
     event.preventDefault();
     if (unlocking) return;
+    window.NavidadVoz?.preparar();
     if (!window.crypto?.subtle) {
       feedback.textContent = "Abre el enlace seguro de la página o utiliza localhost para despertar la magia.";
       return;
@@ -40,7 +42,8 @@
       if (typeof content.html !== "string") throw new Error("Carta no válida");
       document.body.classList.add("is-opening");
       await new Promise(resolve => setTimeout(resolve, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850));
-      frame.srcdoc = content.html;
+      unlockedHtml = content.html;
+      frame.srcdoc = unlockedHtml;
       frame.hidden = false;
       $("gate").hidden = true;
       $("lock-map").hidden = false;
@@ -62,7 +65,20 @@
       submit.textContent = "Romper el encantamiento";
     }
   });
+  window.NavidadPresentacion = {
+    repetir: async () => {
+      if (!unlockedHtml || frame.hidden) return;
+      const current = unlockedHtml;
+      window.NavidadVoz?.cancelar();
+      await window.NavidadVoz?.preparar();
+      if (frame.hidden || unlockedHtml !== current) return;
+      frame.srcdoc = current;
+    }
+  };
   $("lock-map").addEventListener("click", () => {
+    window.NavidadVoz?.limpiar();
+    window.NavidadAudio?.volume?.(0.3);
+    unlockedHtml = "";
     frame.removeAttribute("srcdoc");
     frame.hidden = true;
     $("gate").hidden = false;

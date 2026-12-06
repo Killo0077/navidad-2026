@@ -41,11 +41,23 @@ try {
     for (const gift of person.regalos || []) gift.foto = await inlineFile(gift.foto);
   }
   config.musica = await inlineFile(config.musica);
+  config.intro = { guion: JSON.parse(await readFile(resolve(privateRoot, "guion-santa.json"), "utf8")) };
+  const narration = JSON.parse(await readFile(resolve(privateRoot, "narracion.json"), "utf8"));
+  config.narraciones = {};
+  for (const line of narration.lineas) config.narraciones[line.texto] = await inlineFile(line.archivo);
+  for (const step of config.intro.guion) {
+    if (step.dice && !config.narraciones[step.dice]) throw new Error("Falta audio para una frase del guion. Genera de nuevo la narración antes de publicar.");
+  }
   const css = await readFile(resolve(source, "styles.css"), "utf8");
   const app = await readFile(resolve(source, "app.js"), "utf8");
+  const introCss = await readFile(resolve(source, "intro.css"), "utf8");
+  const introJs = await readFile(resolve(source, "intro.js"), "utf8");
   const safeConfig = JSON.stringify(config).replaceAll("<", "\\u003c");
   let html = await readFile(resolve(source, "index.html"), "utf8");
   html = html.replace('<link rel="stylesheet" href="styles.css">', `<style>${css}</style>`);
+  for (const marca of ['<link rel="stylesheet" href="intro.css">', '<script src="intro.js"></script>']) if (!html.includes(marca)) throw new Error(`Falta en src/index.html: ${marca}`);
+  html = html.replace('<link rel="stylesheet" href="intro.css">', () => `<style>${introCss}</style>`);
+  html = html.replace('<script src="intro.js"></script>', () => `<script>${introJs.replaceAll("</script", "<\\/script")}</script>`);
   html = html.replace('<script defer src="contenido.js"></script>', `<script>window.NAVIDAD=${safeConfig};</script>`);
   html = html.replace('<script defer src="app.js"></script>', `<script>document.addEventListener("DOMContentLoaded", () => {\n${app}\n});</script>`);
   const salt = randomBytes(16);
@@ -61,6 +73,6 @@ try {
   await writeFile(resolve(output, ".nojekyll"), "");
   console.log(`Página preparada en docs/. ${config.personas.length} cartas cifradas. Contraseña y fotos originales conservadas solo en local.`);
 } catch (error) {
-  console.error(error.code === "ENOENT" ? "Faltan archivos locales: comprueba privado/contenido.js y .local/clave.txt." : error.message);
+  console.error(error.code === "ENOENT" ? "Faltan archivos locales: comprueba los archivos privados del proyecto, el guion, el índice de narración y los MP3." : error.message);
   process.exitCode = 1;
 }

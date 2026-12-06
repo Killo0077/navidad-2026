@@ -32,6 +32,14 @@ Para añadir una foto, cópiala a `privado/assets/images/` y escribe su ruta en 
 
 Puedes añadir varias entradas en `regalos: [ ... ]`; aparecerán Anterior y Siguiente. `fotoPortada` es la foto opcional de la carta cerrada. Después de cada cambio, ejecuta `npm run build`.
 
+## Presentación de Papá Noel
+
+Después de acertar la contraseña aparece la animación de Papá Noel y se reproduce la narración de ElevenLabs aportada por Pablo. El audio se ha separado en 13 frases para acompasar los subtítulos y los momentos de Emma y Liam. La presentación completa dura aproximadamente un minuto.
+
+La voz se reproduce con archivos de audio y no necesita voces instaladas en el navegador. La música baja mientras habla. **Saltar**, Esc o **Sellar el mapa** detienen la narración. Si el dispositivo pide un gesto adicional, pulsa **Escuchar a Papá Noel**. Al final del mapa, **Volver a ver a Papá Noel** repite la presentación sin pedir otra vez la contraseña.
+
+El guion está en `privado/guion-santa.json`, el índice de las frases en `privado/narracion.json` y los MP3 en `privado/assets/audio/elevenlabs/`. El generador los incorpora cifrados en la carta; esos archivos privados no se suben a GitHub. Cambiar regalos o fotografías no exige regenerar la voz.
+
 ## Música al entrar
 
 Está activada por defecto en cada visita y tiene un botón para silenciarla. Si el navegador bloquea el sonido automático, empieza con el primer toque o pulsación en la página, incluido el campo de contraseña. El botón muestra el estado real de reproducción. Al silenciarla, no vuelve a activarse durante esa visita hasta que pulses el botón.

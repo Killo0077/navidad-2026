@@ -9,12 +9,19 @@
   <title>Una Navidad llena de magia</title>
   <link rel="icon" type="image/svg+xml" href="assets/images/sello.svg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="intro.css">
   <link rel="preload" href="assets/images/mapa.webp" as="image">
   <script defer src="contenido.js"></script>
   <script defer src="music.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
+  <div class="intro" id="intro" role="region" aria-label="Papá Noel os da la bienvenida">
+    <canvas id="intro-lienzo" aria-hidden="true"></canvas>
+    <p class="intro-nombre" id="intro-nombre" aria-hidden="true"></p>
+    <p class="intro-sub" id="intro-sub" aria-live="polite"></p>
+    <button type="button" class="intro-saltar" id="intro-saltar">Saltar ›</button>
+  </div>
   <div class="ambient-stars" id="stars" aria-hidden="true"></div>
   <main class="parchment" id="map">
     <header class="greeting">
@@ -40,6 +47,7 @@
     <footer class="map-footer">
       <p>Toca un nombre y descubre tu sorpresa</p>
       <span class="footer-sign" aria-hidden="true">✧ Con amor, desde Irlanda ✧</span>
+      <button class="magic-button intro-replay" id="replay-intro" type="button">Volver a ver a Papá Noel</button>
     </footer>
   </main>
 
@@ -86,6 +94,7 @@
     <p class="signature">Victoria y Pablo</p>
     <button class="magic-button" id="letter-continue" type="button">Descubrir las sorpresas</button>
   </dialog>
+  <script src="intro.js"></script>
   <noscript><p class="noscript-note">Activa JavaScript para abrir las cartas y descubrir las sorpresas.</p></noscript>
 </body>
 </html>

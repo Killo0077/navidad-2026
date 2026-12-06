@@ -54,3 +54,32 @@ test("Git excluye los datos privados y el archivo de la contraseña", async () =
   assert.ok(ignored.split(/\r?\n/).includes("privado/"));
   assert.ok(ignored.split(/\r?\n/).includes(".local/"));
 });
+
+test("La presentación de Papá Noel va dentro de la carta cifrada y no en archivos públicos", async () => {
+  const content = await decrypt(secret);
+  assert.ok(content.html.includes('id="intro"') && content.html.includes("Emma"));
+  for (const file of await allFiles(resolve(root, "docs"))) {
+    if (/\.(html|js|css)$/.test(file) && !file.endsWith("carta-cifrada.js")) {
+      const text = (await readFile(file)).toString("utf8");
+      assert.ok(!text.includes("Los renos dicen"), "El guion no debe publicarse sin cifrar");
+    }
+  }
+});
+
+test("Todas las frases tienen un audio dentro del contenido cifrado", async () => {
+  const { html } = await decrypt(secret);
+  const match = html.match(/window\.NAVIDAD=(.*?);<\/script>/s);
+  assert.ok(match, "El mapa debe contener su configuración descifrada");
+  const config = JSON.parse(match[1]);
+  const lines = config.intro.guion.filter(step => step.dice);
+  assert.equal(lines.length, 13);
+  for (const line of lines) assert.match(config.narraciones[line.dice], /^data:audio\//);
+  const files = await allFiles(resolve(root, "docs"));
+  assert.ok(!files.some(file => /santa-\d+\.(mp3|wav)$/.test(file)));
+});
+
+test("El guion familiar no está escrito en el código público de la animación", async () => {
+  const source = await readFile(resolve(root, "src/intro.js"), "utf8");
+  assert.ok(!source.includes("Los renos dicen"));
+  assert.ok(!source.includes("la niña más bonita"));
+});

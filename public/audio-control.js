@@ -38,6 +38,7 @@
   window.NavidadAudio = {
     chime: () => music.chime(),
     interact: () => { activated = true; return tryStart(); },
+    volume: value => { if (music.audio) music.audio.volume = value; },
     get playing() { return music.playing; }
   };
   update();
