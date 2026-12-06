@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18372d">
+  <meta name="description" content="Una Navidad llena de magia. Un envío especial de Victoria y Pablo desde Irlanda, con todo nuestro cariño.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Una Navidad llena de magia</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/sello.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/images/mapa.webp" as="image">
+  <script defer src="contenido.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient-stars" id="stars" aria-hidden="true"></div>
+  <main class="parchment" id="map">
+    <header class="greeting">
+      <div class="postmark" aria-hidden="true"><span>Correo encantado</span><b>☘</b><span>Irlanda · España</span></div>
+      <p class="eyebrow" id="date">Navidad 2026</p>
+      <h1 id="title">Una Navidad llena de magia</h1>
+      <div class="flourish" aria-hidden="true">✧ <span></span> ☘ <span></span> ✧</div>
+      <p class="salutation" id="salutation">Para nuestra familia, con todo nuestro cariño.</p>
+      <p class="signature" id="signature">Desde Irlanda, Victoria y Pablo</p>
+      <button class="letter-link" id="open-letter" type="button" aria-haspopup="dialog">Leer nuestra carta</button>
+    </header>
+
+    <section class="gift-map" aria-label="Las cartas de nuestra familia">
+      <svg class="map-paths" viewBox="0 0 1000 540" preserveAspectRatio="none" aria-hidden="true">
+        <path class="path-shadow" d="M50 110 C100 40 170 50 180 140 S360 215 420 125 S640 40 690 140 S980 120 930 260 S750 265 780 390 S510 500 510 390 S180 290 180 420 S25 500 50 500"/>
+        <path class="gold-path" d="M50 110 C100 40 170 50 180 140 S360 215 420 125 S640 40 690 140 S980 120 930 260 S750 265 780 390 S510 500 510 390 S180 290 180 420 S25 500 50 500"/>
+      </svg>
+      <span class="journey journey-start" aria-hidden="true">Irlanda <i>✧</i></span>
+      <div class="cards" id="cards"></div>
+      <span class="journey journey-end" aria-hidden="true"><i>✧</i> España</span>
+    </section>
+
+    <footer class="map-footer">
+      <p>Toca un nombre y descubre tu sorpresa</p>
+      <span class="footer-sign" aria-hidden="true">✧ Con amor, desde Irlanda ✧</span>
+    </footer>
+  </main>
+
+  <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Activar música">
+    <span class="music-notes" aria-hidden="true">♫</span><span id="music-label">Música</span><span class="switch" aria-hidden="true"></span>
+  </button>
+  <p class="sr-only" role="status" id="status"></p>
+
+  <dialog class="reveal-dialog" id="reveal-dialog" aria-labelledby="reveal-heading">
+    <div class="dialog-veil" data-dismiss="reveal" aria-hidden="true"></div>
+    <button class="corner-close" id="corner-close" type="button" aria-label="Cerrar carta">×</button>
+    <div class="flight" id="flight">
+      <div class="flip" id="flip">
+        <div class="card-face card-front" id="flying-front" aria-hidden="true"></div>
+        <section class="card-face card-back" id="card-back" inert>
+          <div class="reveal-scroll">
+            <p class="eyebrow">Una sorpresa para</p>
+            <h2 id="reveal-heading"></h2>
+            <p class="personal-message" id="personal-message"></p>
+            <figure class="gift-photo"><img id="gift-photo" alt="" src="assets/images/regalo.svg"></figure>
+            <p class="parcel" id="parcel" hidden></p>
+            <h3 id="gift-title"></h3>
+            <p class="gift-description" id="gift-description"></p>
+            <nav class="gift-navigation" id="gift-navigation" aria-label="Más regalos" hidden>
+              <button id="previous-gift" type="button">Anterior</button>
+              <span id="gift-count" aria-live="polite"></span>
+              <button id="next-gift" type="button">Siguiente</button>
+            </nav>
+            <p class="reveal-signature">Con cariño, Victoria y Pablo <span aria-hidden="true">☘</span></p>
+            <button class="magic-button return-button" id="return-to-map" type="button">Volver al mapa</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="reveal-sparks" id="reveal-sparks" aria-hidden="true"></div>
+  </dialog>
+
+  <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="letter-heading">
+    <button class="letter-close" id="close-letter" type="button" aria-label="Cerrar felicitación">×</button>
+    <img class="letter-seal" src="assets/images/sello.svg" alt="" width="64" height="64">
+    <p class="eyebrow">Una carta desde Irlanda</p>
+    <h2 id="letter-heading">Querida familia:</h2>
+    <p id="letter-message"></p>
+    <p class="signature">Victoria y Pablo</p>
+    <button class="magic-button" id="letter-continue" type="button">Descubrir las sorpresas</button>
+  </dialog>
+  <noscript><p class="noscript-note">Activa JavaScript para abrir las cartas y descubrir las sorpresas.</p></noscript>
+</body>
+</html>

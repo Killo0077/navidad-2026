@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d26">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Un secreto navideño de Victoria y Pablo está viajando desde Irlanda. La magia os espera.">
+  <title>Un secreto desde Irlanda · Navidad 2026</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/sello.svg">
+  <link rel="stylesheet" href="entrada.css">
+  <script defer src="ajustes.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="audio-control.js"></script>
+  <script defer src="carta-cifrada.js"></script>
+  <script defer src="entrada.js"></script>
+</head>
+<body>
+  <div class="stardust" id="stardust" aria-hidden="true"></div>
+  <main class="gate-screen" id="gate">
+    <article class="sealed-letter">
+      <p class="postmark">Correo encantado <span aria-hidden="true">☘</span> Irlanda · España</p>
+      <div class="enchantment" aria-hidden="true">
+        <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+        <img src="assets/images/sobre.svg" alt="" width="230" height="165">
+        <span class="spark spark-one">✧</span><span class="spark spark-two">✦</span><span class="spark spark-three">✧</span>
+      </div>
+      <p class="eyebrow" id="gate-date">Navidad 2026</p>
+      <h1 id="gate-title">Hay magia esperando<br>al otro lado.</h1>
+      <div class="ornament" aria-hidden="true"><span></span> ☘ <span></span></div>
+      <p class="invitation" id="gate-message">Desde Irlanda llega un secreto para nuestra familia.<br>Algunas sorpresas necesitan una palabra mágica para despertar.</p>
+      <form id="password-form" class="password-form">
+        <label for="magic-password">La palabra mágica</label>
+        <div class="password-field">
+          <input id="magic-password" name="password" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la contraseña" aria-describedby="gate-hint password-feedback">
+          <button type="button" class="show-password" id="show-password" aria-controls="magic-password" aria-pressed="false">Mostrar</button>
+        </div>
+        <button type="submit" class="unlock-button" id="unlock">Romper el encantamiento</button>
+        <p class="password-feedback" id="password-feedback" role="status" aria-live="polite"></p>
+      </form>
+      <p class="hint" id="gate-hint">La palabra mágica os llegará en Navidad.<br>Hasta entonces, guardad bien este pequeño secreto.</p>
+      <p class="signature" id="gate-signature">Con todo nuestro cariño,<br><strong>Victoria y Pablo</strong></p>
+      <span class="letter-bottom" aria-hidden="true">✧ Sellado con un poquito de magia irlandesa ✧</span>
+    </article>
+  </main>
+  <iframe class="map-frame" id="map-frame" title="El mapa de los regalos de Navidad" hidden></iframe>
+  <button type="button" class="lock-map" id="lock-map" hidden>Sellar el mapa</button>
+  <div class="music-area">
+    <p class="audio-hint" id="audio-hint" aria-live="polite">Toca la página para escuchar</p>
+    <button type="button" class="music-toggle" id="music-toggle" aria-pressed="true" aria-label="Desactivar música">
+      <span aria-hidden="true">♫</span><span id="music-label">Música</span><span class="switch" aria-hidden="true"></span>
+    </button>
+  </div>
+  <noscript><p class="no-script">Activa JavaScript para que la palabra mágica pueda despertar las sorpresas.</p></noscript>
+</body>
+</html>

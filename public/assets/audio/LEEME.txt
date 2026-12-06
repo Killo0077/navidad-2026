@@ -1,0 +1,4 @@
+Guarda aquí el MP3 que quieras utilizar y que tengas permiso para publicar.
+Después cambia musica en public/ajustes.js por: "assets/audio/navidad.mp3"
+Ejecuta npm run build para actualizar la publicación.
+Sin MP3 configurado se mantiene la melodía original de campanillas.
