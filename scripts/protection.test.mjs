@@ -4,6 +4,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { webcrypto } from "node:crypto";
+import { runInNewContext } from "node:vm";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const secret = (await readFile(resolve(root, ".local/clave.txt"), "utf8")).replace(/\r?\n$/, "").normalize("NFC");
@@ -82,4 +83,62 @@ test("El guion familiar no está escrito en el código público de la animación
   const source = await readFile(resolve(root, "src/intro.js"), "utf8");
   assert.ok(!source.includes("Los renos dicen"));
   assert.ok(!source.includes("la niña más bonita"));
+});
+
+const flushAudio = () => new Promise(resolve => setImmediate(resolve));
+async function musicFixture(deferStart = false) {
+  const events = new Map();
+  const elements = new Map();
+  let releaseStart;
+  const gate = deferStart ? new Promise(resolve => { releaseStart = resolve; }) : Promise.resolve();
+  let player;
+  class Music {
+    constructor() { player = this; this.playing = false; }
+    async start() { await gate; this.playing = true; }
+    stop() { this.playing = false; }
+    chime() {}
+  }
+  for (const id of ["music-toggle", "music-label", "audio-hint"]) {
+    elements.set(id, { textContent: "", hidden: false, attributes: {}, handlers: {},
+      setAttribute(name, value) { this.attributes[name] = value; },
+      addEventListener(name, handler) { this.handlers[name] = handler; }
+    });
+  }
+  const document = { hidden: false,
+    getElementById: id => elements.get(id),
+    addEventListener: (name, handler) => events.set(name, handler)
+  };
+  const window = { MagicalMusic: Music, ENTRADA: { musica: "test.mp3" } };
+  runInNewContext(await readFile(resolve(root, "public/audio-control.js"), "utf8"), { window, document });
+  await flushAudio();
+  return { api: window.NavidadAudio, player, document, events, elements, releaseStart };
+}
+test("La música permanece pausada durante la intro incluso al pulsar teclas o volver a la pestaña", async () => {
+  const f = await musicFixture();
+  assert.equal(f.player.playing, true);
+  f.api.pauseForIntro();
+  f.events.get("keydown")({ target: { closest: () => false } });
+  f.events.get("visibilitychange")();
+  await flushAudio();
+  assert.equal(f.player.playing, false);
+  assert.equal(f.elements.get("music-label").textContent, "En pausa");
+  f.api.resumeAfterIntro();
+  await flushAudio();
+  assert.equal(f.player.playing, true);
+});
+test("Silenciar la música durante la intro se respeta al regresar al mapa", async () => {
+  const f = await musicFixture();
+  f.api.pauseForIntro();
+  f.elements.get("music-toggle").handlers.click();
+  f.api.resumeAfterIntro();
+  await flushAudio();
+  assert.equal(f.player.playing, false);
+  assert.equal(f.elements.get("music-label").textContent, "Silencio");
+});
+test("Un inicio de música pendiente no puede volver a sonar después de empezar la intro", async () => {
+  const f = await musicFixture(true);
+  f.api.pauseForIntro();
+  f.releaseStart();
+  await flushAudio();
+  assert.equal(f.player.playing, false);
 });

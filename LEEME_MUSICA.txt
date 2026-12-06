@@ -1,0 +1,21 @@
+MÚSICA EN PAUSA MIENTRAS HABLA PAPÁ NOEL
+
+Aplica esta actualización sobre el proyecto que ya tiene la voz y el botón
+para repetir. Extrae el ZIP dentro de la carpeta que contiene package.json.
+
+Después ejecuta:
+  npm run build
+  npm test
+  npm run dev
+
+Recarga el navegador con Ctrl+F5.
+
+La música se pausa al comenzar la presentación, incluso al repetirla.
+Al terminar, pulsar Saltar o cerrar el mapa recupera su estado anterior.
+Si la silencias manualmente, se mantiene silenciada.
+La voz de Papá Noel no se modifica.
+
+Para publicar, una vez comprobado:
+  git add public src scripts docs LEEME_MUSICA.txt
+  git commit -m "Pause background music during Santa intro"
+  git push

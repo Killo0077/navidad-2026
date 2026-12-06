@@ -6,16 +6,17 @@
   const hint = document.getElementById("audio-hint");
   let enabled = true;
   let activated = false;
+  let introPaused = false;
   function update() {
     button.setAttribute("aria-pressed", String(enabled));
     button.setAttribute("aria-label", enabled ? "Desactivar música" : "Activar música");
-    label.textContent = !enabled ? "Silencio" : music.playing ? "Sonando" : "Música";
-    hint.hidden = !enabled || music.playing;
+    label.textContent = !enabled ? "Silencio" : introPaused ? "En pausa" : music.playing ? "Sonando" : "Música";
+    hint.hidden = introPaused || !enabled || music.playing;
   }
   async function tryStart() {
-    if (!enabled || document.hidden) return;
+    if (!enabled || introPaused || document.hidden) return;
     try { await music.start(); } catch (_) { /* Se reintenta con el próximo gesto. */ }
-    if (!enabled) music.stop();
+    if (!enabled || introPaused || document.hidden) music.stop();
     update();
   }
   function gesture(event) {
@@ -36,8 +37,18 @@
     update();
   });
   window.NavidadAudio = {
-    chime: () => music.chime(),
+    chime: () => { if (!introPaused) music.chime(); },
     interact: () => { activated = true; return tryStart(); },
+    pauseForIntro: () => {
+      introPaused = true;
+      music.stop();
+      update();
+    },
+    resumeAfterIntro: () => {
+      introPaused = false;
+      if (enabled) tryStart();
+      update();
+    },
     volume: value => { if (music.audio) music.audio.volume = value; },
     get playing() { return music.playing; }
   };

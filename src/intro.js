@@ -7,8 +7,8 @@
   const padre = window.parent !== window ? window.parent : null;
   document.getElementById("replay-intro")?.addEventListener("click", () => padre?.NavidadPresentacion?.repetir());
   const raiz = document.getElementById("intro");
-  if (!raiz) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { raiz.remove(); return; }
+  if (!raiz) { padre?.NavidadAudio?.resumeAfterIntro?.(); return; }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { raiz.remove(); padre?.NavidadAudio?.resumeAfterIntro?.(); return; }
 
   // ───────────────────────── GUION ─────────────────────────
   // dice: lo que dice Papá Noel (se oye y sale como subtítulo)
@@ -16,7 +16,7 @@
   // espera: segundos de pausa · hasta: espera a ese segundo desde el inicio
   // nombre: muestra un nombre brillante grande (con lluvia de estrellas) · sale: Papá Noel se despide volando
   const GUION = window.NAVIDAD?.intro?.guion || [];
-  if (!GUION.length) { raiz.remove(); return; }
+  if (!GUION.length) { raiz.remove(); padre?.NavidadAudio?.resumeAfterIntro?.(); return; }
   // ──────────────────────────────────────────────────────────
 
   const voz = padre && padre.NavidadVoz;
@@ -27,7 +27,7 @@
   const cartel = document.getElementById("intro-nombre");
   const c = lienzo.getContext("2d");
   document.body.classList.add("intro-activa");
-  try { musica?.volume?.(0.17); } catch (_) {}
+  musica?.pauseForIntro?.();
 
   let W = 0, H = 0, dpr = 1, terminado = false, raf = 0;
   let reloj0 = performance.now(), ultimo = reloj0;
@@ -327,7 +327,6 @@
     const inicio = performance.now();
     const estimado = (paso.dice.length * 72 + 1000) * (paso.fuerte ? 1.15 : 1);
     hablando = true;
-    try { musica?.volume?.(.07); } catch (_) {}
     let hablo = false;
     if (voz?.disponible) {
       hablo = await Promise.race([
@@ -341,7 +340,6 @@
       hablo = await voz.hablar(paso.dice, { volumen: paso.volumen ?? 1 });
     }
     if (terminado) throw ABORTAR;
-    try { musica?.volume?.(.17); } catch (_) {}
     const falta = estimado - (performance.now() - inicio);
     if (!hablo && falta > 0) await dormir(falta);
     hablando = false;
@@ -374,13 +372,14 @@
     terminado = true;
     cancelAnimationFrame(raf);
     despertar.forEach(f => f()); despertar = [];
-    try { voz?.cancelar(); musica?.volume?.(0.3); } catch (_) {}
+    try { voz?.cancelar(); } catch (_) {}
     raiz.classList.add("sale");
     document.body.classList.remove("intro-activa");
     window.removeEventListener("resize", ajustar);
     document.removeEventListener("keydown", tecla);
     setTimeout(() => {
       raiz.remove();
+      musica?.resumeAfterIntro?.();
       const principal = document.querySelector("main"); if (principal) { principal.setAttribute("tabindex", "-1"); principal.focus({ preventScroll: true }); }
     }, 1250);
   }

@@ -43,6 +43,7 @@
       document.body.classList.add("is-opening");
       await new Promise(resolve => setTimeout(resolve, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850));
       unlockedHtml = content.html;
+      window.NavidadAudio?.pauseForIntro?.();
       frame.srcdoc = unlockedHtml;
       frame.hidden = false;
       $("gate").hidden = true;
@@ -69,6 +70,7 @@
     repetir: async () => {
       if (!unlockedHtml || frame.hidden) return;
       const current = unlockedHtml;
+      window.NavidadAudio?.pauseForIntro?.();
       window.NavidadVoz?.cancelar();
       await window.NavidadVoz?.preparar();
       if (frame.hidden || unlockedHtml !== current) return;
@@ -77,10 +79,10 @@
   };
   $("lock-map").addEventListener("click", () => {
     window.NavidadVoz?.limpiar();
-    window.NavidadAudio?.volume?.(0.3);
     unlockedHtml = "";
     frame.removeAttribute("srcdoc");
     frame.hidden = true;
+    window.NavidadAudio?.resumeAfterIntro?.();
     $("gate").hidden = false;
     $("lock-map").hidden = true;
     document.body.classList.remove("is-unlocked");
