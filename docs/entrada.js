@@ -92,8 +92,11 @@
   });
   frame.addEventListener("load", () => {
     if (frame.hidden || !frame.contentDocument) return;
-    const main = frame.contentDocument.querySelector("main");
-    if (main) { main.setAttribute("tabindex", "-1"); main.focus({ preventScroll: true }); }
+    const target = frame.contentDocument.querySelector('body[data-scene="intro"] #intro-saltar, body[data-scene="letter"] #welcome-open, body[data-scene="map"] #map');
+    if (target) {
+      if (target.tagName === "MAIN") target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    }
   });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     for (let i = 0; i < 24; i++) {

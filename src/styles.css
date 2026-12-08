@@ -30,8 +30,8 @@ h1 { margin: 0 auto; max-width: 1050px; font-size: clamp(2.1rem, 4.4vw, 4.7rem);
 .flourish span { width: min(10vw, 130px); height: 1px; background: linear-gradient(90deg, transparent, #90672f, transparent); }
 .salutation { font-size: clamp(1.05rem, 1.7vw, 1.5rem); margin: 5px 0 6px; text-wrap: balance; }
 .signature { font-style: italic; font-size: clamp(1.1rem, 1.6vw, 1.45rem); margin: 5px 0 0; }
-.letter-link { color: #654127; background: transparent; border: 0; border-bottom: 1px solid #8e632b88; padding: 3px 1px; margin-top: 12px; font-size: .88rem; }
-.letter-link:hover { color: #2b4a32; border-color: #2b4a32; }
+.letter-link { color: #f7e5b7; background: var(--pine); border: 1px solid #aa853e; border-radius: 6px; padding: 10px 20px; margin-top: 16px; font-size: 1rem; box-shadow: 0 2px 9px #62401c25; }
+.letter-link:hover { background: #245641; }
 .postmark { position: absolute; left: -9%; top: -10px; width: 105px; height: 105px; border: 2px solid #805328a6; outline: 1px solid #805328a6; outline-offset: -7px; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-12deg); color: #624722; opacity: .8; }
 .postmark span { font-size: .6rem; letter-spacing: .06em; text-transform: uppercase; }
 .postmark b { color: #345637; font-size: 2.4rem; line-height: 1.2; }
@@ -127,6 +127,38 @@ h1 { margin: 0 auto; max-width: 1050px; font-size: clamp(2.1rem, 4.4vw, 4.7rem);
 .letter-dialog .signature { margin: 20px 0 30px; }
 .letter-close { position: absolute; top: 8px; right: 10px; padding: 0; width: 38px; height: 38px; border: 0; color: #64492a; background: transparent; font-size: 1.8rem; }
 .letter-seal { display: block; margin: 0 auto 18px; }
+.welcome-letter {
+  min-height: 100svh; display: grid; place-items: center;
+  padding: max(80px, env(safe-area-inset-top)) 20px 100px;
+  background: linear-gradient(#10251e55, #10251eaa), url("assets/images/mapa.webp") center / cover;
+}
+.welcome-paper {
+  position: relative; width: min(660px, 100%); padding: 38px 36px 30px; text-align: center;
+  border: 1px solid #b48b4c; border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 25%, #fff0cb, #edcd98 78%, #c99e62);
+  box-shadow: 0 0 0 7px #c79d5918, 0 18px 70px #0007, inset 0 0 38px #86552220;
+  animation: welcome-appears .7s ease-out both;
+}
+.welcome-paper::before { content: ""; position: absolute; inset: 12px; border: 1px solid #9a6f3145; border-radius: inherit; pointer-events: none; }
+.welcome-postmark { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; color: #70502d; font-size: .875rem; }
+.welcome-postmark span { color: var(--pine); font-size: 1.4rem; }
+.welcome-paper .eyebrow { font-size: .875rem; line-height: 1.5; }
+.welcome-paper h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); }
+.welcome-message { max-width: 430px; margin: 20px auto 4px; font-size: 1.125rem; line-height: 1.55; text-wrap: balance; }
+.welcome-open { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; width: min(340px, 100%); margin: 0 auto; padding: 12px; color: inherit; background: transparent; border: 0; border-radius: 12px; }
+.welcome-open img { display: block; width: min(260px, 100%); height: auto; filter: drop-shadow(0 10px 13px #73502935); transition: transform .4s ease; }
+.welcome-open:hover img, .welcome-open:focus-visible img { transform: translateY(-7px) rotate(-3deg); }
+.welcome-open .magic-button { width: 100%; font-size: 1.125rem; padding: 13px 20px; }
+.welcome-hint { margin: 3px 0 0; color: #765633; font-size: 1rem; font-style: italic; }
+@keyframes welcome-appears { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 600px) {
+  .welcome-letter { padding: 72px 16px 90px; }
+  .welcome-paper { padding: 26px 23px 24px; }
+  .welcome-postmark { margin-bottom: 18px; }
+  .welcome-paper .eyebrow { letter-spacing: .1em; }
+  .welcome-message { margin-top: 15px; }
+  .welcome-open img { width: 210px; }
+}
 .noscript-note { padding: 20px; background: #f5dfb4; color: #48231a; text-align: center; }
 @media (min-width: 1550px) { .parchment { padding-top: 65px; padding-bottom: 55px; } .family-card { min-height: 260px; } .card-illustration { height: 115px; } }
 @media (max-width: 1000px) {

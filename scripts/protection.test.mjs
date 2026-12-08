@@ -142,3 +142,71 @@ test("Un inicio de música pendiente no puede volver a sonar después de empezar
   await flushAudio();
   assert.equal(f.player.playing, false);
 });
+
+async function welcomeFixture(scene = "intro") {
+  const elements = new Map();
+  const events = new Map();
+  let focused = "";
+  function element(id) {
+    if (!elements.has(id)) {
+      const handlers = new Map();
+      elements.set(id, {
+        hidden: id === "map" || id === "welcome-letter", inert: id === "map", open: false,
+        style: {}, attributes: {}, textContent: "",
+        addEventListener(name, fn) { handlers.set(name, fn); },
+        setAttribute(name, value) { this.attributes[name] = value; },
+        removeAttribute(name) { delete this.attributes[name]; },
+        focus() { focused = id; },
+        showModal() { this.open = true; },
+        close() { this.open = false; handlers.get("close")?.(); },
+        click() { handlers.get("click")?.({ target: this }); }
+      });
+    }
+    return elements.get(id);
+  }
+  const document = {
+    body: { dataset: { scene }, style: { overflow: "" } },
+    getElementById: element,
+    addEventListener(name, fn) { events.set(name, fn); }
+  };
+  const window = {
+    NAVIDAD: { personas: [], titulo: "Navidad", mensaje: "Una carta para la familia" },
+    parent: { NavidadAudio: { playing: false } },
+    matchMedia: () => ({ matches: true }), addEventListener() {}, scrollTo() {}
+  };
+  runInNewContext(await readFile(resolve(root, "src/app.js"), "utf8"), { window, document });
+  return { document, element, events, get focused() { return focused; } };
+}
+test("El mapa queda oculto hasta terminar la intro y abrir la carta de bienvenida", async () => {
+  const { html } = await decrypt(secret);
+  assert.match(html, /<body class="intro-activa" data-scene="intro">/);
+  assert.match(html, /<main[^>]*id="map"[^>]*hidden inert aria-hidden="true"/);
+  const f = await welcomeFixture();
+  assert.equal(f.element("map").hidden, true);
+  assert.equal(f.element("welcome-letter").hidden, true);
+  f.events.get("navidad:intro-terminada")();
+  assert.equal(f.element("welcome-letter").hidden, false);
+  assert.equal(f.element("map").hidden, true);
+  assert.equal(f.focused, "welcome-open");
+  f.element("welcome-open").click();
+  assert.equal(f.element("letter-dialog").open, true);
+  assert.equal(f.element("map").hidden, true);
+  f.element("letter-continue").click();
+  assert.equal(f.element("map").hidden, false);
+  assert.equal(f.element("map").inert, false);
+  assert.equal(f.element("welcome-letter").hidden, true);
+  assert.equal(f.document.body.dataset.scene, "map");
+  f.element("open-letter").click();
+  f.element("close-letter").click();
+  assert.equal(f.element("map").hidden, false);
+  assert.equal(f.focused, "open-letter");
+});
+test("Si se omite la animación por movimiento reducido, la bienvenida sigue disponible", async () => {
+  const f = await welcomeFixture("letter");
+  assert.equal(f.element("welcome-letter").hidden, false);
+  assert.equal(f.element("map").hidden, true);
+  f.element("welcome-open").click();
+  f.element("letter-dialog").close();
+  assert.equal(f.document.body.style.overflow, "");
+  assert.equal(f.element("map").hidden, false);
+});

@@ -214,13 +214,44 @@
   });
 
   const letterDialog = $("letter-dialog");
-  $("open-letter").addEventListener("click", () => {
+  const welcome = $("welcome-letter");
+  const map = $("map");
+  let letterFromWelcome = false;
+  function showWelcome() {
+    document.body.dataset.scene = "letter";
+    map.hidden = true;
+    map.inert = true;
+    map.setAttribute("aria-hidden", "true");
+    welcome.hidden = false;
+    $("welcome-open").focus({ preventScroll: true });
+  }
+  function showMap() {
+    document.body.dataset.scene = "map";
+    welcome.hidden = true;
+    map.hidden = false;
+    map.inert = false;
+    map.removeAttribute("aria-hidden");
+    map.setAttribute("tabindex", "-1");
+    map.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener("navidad:intro-terminada", showWelcome);
+  // La intro puede omitirse antes de DOMContentLoaded por movimiento reducido.
+  if (document.body.dataset.scene === "letter") showWelcome();
+  function openLetter(fromWelcome) {
+    letterFromWelcome = fromWelcome;
     originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     letterDialog.showModal();
-  });
+  }
+  $("welcome-open").addEventListener("click", () => openLetter(true));
+  $("open-letter").addEventListener("click", () => openLetter(false));
   ["close-letter", "letter-continue"].forEach(id => $(id).addEventListener("click", () => letterDialog.close()));
-  letterDialog.addEventListener("close", () => { document.body.style.overflow = originalOverflow; $("open-letter").focus({ preventScroll: true }); });
+  letterDialog.addEventListener("close", () => {
+    document.body.style.overflow = originalOverflow;
+    if (letterFromWelcome) showMap();
+    else $("open-letter").focus({ preventScroll: true });
+  });
   letterDialog.addEventListener("click", event => {
     if (event.target !== letterDialog) return;
     const rect = letterDialog.getBoundingClientRect();

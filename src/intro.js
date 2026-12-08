@@ -6,9 +6,15 @@
   "use strict";
   const padre = window.parent !== window ? window.parent : null;
   document.getElementById("replay-intro")?.addEventListener("click", () => padre?.NavidadPresentacion?.repetir());
+  function continuarConLaCarta() {
+    document.body.classList.remove("intro-activa");
+    document.body.dataset.scene = "letter";
+    document.dispatchEvent(new Event("navidad:intro-terminada"));
+    padre?.NavidadAudio?.resumeAfterIntro?.();
+  }
   const raiz = document.getElementById("intro");
-  if (!raiz) { padre?.NavidadAudio?.resumeAfterIntro?.(); return; }
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { raiz.remove(); padre?.NavidadAudio?.resumeAfterIntro?.(); return; }
+  if (!raiz) { continuarConLaCarta(); return; }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { raiz.remove(); continuarConLaCarta(); return; }
 
   // ───────────────────────── GUION ─────────────────────────
   // dice: lo que dice Papá Noel (se oye y sale como subtítulo)
@@ -16,7 +22,7 @@
   // espera: segundos de pausa · hasta: espera a ese segundo desde el inicio
   // nombre: muestra un nombre brillante grande (con lluvia de estrellas) · sale: Papá Noel se despide volando
   const GUION = window.NAVIDAD?.intro?.guion || [];
-  if (!GUION.length) { raiz.remove(); padre?.NavidadAudio?.resumeAfterIntro?.(); return; }
+  if (!GUION.length) { raiz.remove(); continuarConLaCarta(); return; }
   // ──────────────────────────────────────────────────────────
 
   const voz = padre && padre.NavidadVoz;
@@ -374,13 +380,11 @@
     despertar.forEach(f => f()); despertar = [];
     try { voz?.cancelar(); } catch (_) {}
     raiz.classList.add("sale");
-    document.body.classList.remove("intro-activa");
     window.removeEventListener("resize", ajustar);
     document.removeEventListener("keydown", tecla);
     setTimeout(() => {
       raiz.remove();
-      musica?.resumeAfterIntro?.();
-      const principal = document.querySelector("main"); if (principal) { principal.setAttribute("tabindex", "-1"); principal.focus({ preventScroll: true }); }
+      continuarConLaCarta();
     }, 1250);
   }
   const tecla = e => { if (e.key === "Escape") terminar(); };

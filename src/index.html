@@ -15,15 +15,28 @@
   <script defer src="music.js"></script>
   <script defer src="app.js"></script>
 </head>
-<body>
+<body class="intro-activa" data-scene="intro">
   <div class="intro" id="intro" role="region" aria-label="Papá Noel os da la bienvenida">
     <canvas id="intro-lienzo" aria-hidden="true"></canvas>
     <p class="intro-nombre" id="intro-nombre" aria-hidden="true"></p>
     <p class="intro-sub" id="intro-sub" aria-live="polite"></p>
     <button type="button" class="intro-saltar" id="intro-saltar">Saltar ›</button>
   </div>
+  <section class="welcome-letter" id="welcome-letter" aria-labelledby="welcome-title" hidden>
+    <div class="welcome-paper">
+      <p class="welcome-postmark">Correo encantado <span aria-hidden="true">☘</span> Irlanda · España</p>
+      <p class="eyebrow">Antes de descubrir las sorpresas</p>
+      <h1 id="welcome-title">Hay una carta<br>para vosotros</h1>
+      <p class="welcome-message">Victoria y Pablo os han enviado unas palabras con todo su cariño.</p>
+      <button class="welcome-open" id="welcome-open" type="button" aria-haspopup="dialog" aria-controls="letter-dialog">
+        <img src="assets/images/sobre.svg" alt="" width="260" height="185">
+        <span class="magic-button">Leer nuestra carta</span>
+      </button>
+      <p class="welcome-hint">Tocad el sobre para abrirlo</p>
+    </div>
+  </section>
   <div class="ambient-stars" id="stars" aria-hidden="true"></div>
-  <main class="parchment" id="map">
+  <main class="parchment" id="map" hidden inert aria-hidden="true">
     <header class="greeting">
       <div class="postmark" aria-hidden="true"><span>Correo encantado</span><b>☘</b><span>Irlanda · España</span></div>
       <p class="eyebrow" id="date">Navidad 2026</p>

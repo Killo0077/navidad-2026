@@ -1,8 +1,10 @@
 /* Presentación de Papá Noel: se muestra encima del mapa justo después de la contraseña. */
 body.intro-activa { overflow: hidden; }
-.intro { position: fixed; inset: 0; z-index: 100; background: #050816; overflow: hidden; animation: intro-entra 1.4s ease both; }
+body[data-scene="intro"] { background: #050816; }
+body[data-scene="intro"] .ambient-stars { visibility: hidden; }
+/* El fondo es opaco desde el primer fotograma: nunca deja asomar el mapa. */
+.intro { position: fixed; inset: 0; z-index: 100; background: #050816; overflow: hidden; opacity: 1; }
 .intro.sale { animation: intro-sale 1.2s ease forwards; pointer-events: none; }
-@keyframes intro-entra { from { opacity: 0; } to { opacity: 1; } }
 @keyframes intro-sale { to { opacity: 0; } }
 .intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .intro-sub {

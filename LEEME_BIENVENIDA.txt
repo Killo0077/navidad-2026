@@ -1,0 +1,44 @@
+ACTUALIZACIÓN: PRESENTACIÓN, CARTA DE BIENVENIDA Y MAPA
+
+Aplicar sobre el proyecto completo que ya tiene la narración y la música en pausa.
+No se incluyen ni se sustituyen cartas personales, fotografías, audios ni contraseña.
+
+1. Guarda Actualizacion_Carta_Bienvenida.zip en:
+   C:\Users\Pablo\Documents\Navidad2026-1
+2. Detén el servidor con Ctrl+C y ejecuta:
+
+cd /mnt/c/Users/Pablo/Documents/Navidad2026-1/navidad-2026 &&
+unzip -o ../Actualizacion_Carta_Bienvenida.zip &&
+npm run build &&
+npm test &&
+npm run dev
+
+3. Abre http://localhost:3000 y recarga con Ctrl+F5.
+
+COMPROBAR
+- Al introducir la contraseña empieza Papá Noel sin mostrar antes las tarjetas.
+- Al terminar o saltar la presentación aparece un sobre grande y centrado.
+- El sobre abre la carta general de Victoria y Pablo.
+- Al pulsar Descubrir las sorpresas o cerrar la carta se muestra el mapa.
+- En el mapa, Leer nuestra carta sigue disponible y es más visible.
+- Al repetir la presentación se repite también la bienvenida.
+- Con movimiento reducido se omite la animación y se muestra el sobre.
+- La música permanece en pausa durante Papá Noel y se recupera después.
+
+La carta general se edita en el campo mensaje de privado/contenido.js.
+Después de editar, ejecuta npm run build.
+
+PUBLICAR, DESPUÉS DE COMPROBAR EN LOCAL
+Detén el servidor con Ctrl+C y ejecuta:
+
+npm run build &&
+npm test &&
+git add public src scripts docs LEEME_BIENVENIDA.txt &&
+git commit -m "Fix intro flash and add welcome letter before gift map" &&
+git push origin main
+
+El enlace familiar no cambia.
+
+VERIFICACIÓN
+Generación y 13 pruebas automáticas correctas.
+La revisión visual no se pudo completar porque el navegador de pruebas no respondió.
